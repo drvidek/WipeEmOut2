@@ -1,0 +1,28 @@
+using UnityEngine;
+
+/// <summary>
+/// This component allows a game object to follow the mouse cursor through world space. 
+/// </summary>
+public class FollowMouse : MonoBehaviour
+{
+    //This will hold a reference to the main camera
+    new Camera camera;
+    
+    void Start()
+    {
+        //Cache the main camera so we don't have to check Camera.main every frame (expensive!)
+        camera = Camera.main;
+    }
+
+    
+    void Update()
+    {
+        //Get the world position based on the mouse's position on the screen,
+        //by casting a ray from the camera through the mouse's position and getting the origin (start point) of that ray.
+        Vector3 worldPosition = camera.ScreenPointToRay(Input.mousePosition).origin;
+        //Flatten the z position
+        worldPosition.z = 0;
+        //Update this object's position using the world position calculated
+        transform.position = worldPosition;
+    }
+}
