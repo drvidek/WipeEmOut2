@@ -13,4 +13,13 @@ public class SelfDestruct : MonoBehaviour
     {
         Destroy(gameObject);
     }
+
+    /// <summary>
+    /// Destroy this game object after a delay in seconds. 
+    /// </summary>
+    /// <param name="delay"></param>
+    public void DestroySelf(float delay)
+    {
+        Destroy(gameObject, delay);
+    }
 }
