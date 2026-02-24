@@ -35,6 +35,7 @@ public class Menu : MonoBehaviour
     public void Open()
     {
         gameObject.SetActive(true);
+        onMenuOpened.Invoke();
     }
 
     /// <summary>
@@ -52,6 +53,7 @@ public class Menu : MonoBehaviour
     public void Close()
     {
         gameObject.SetActive(false);
+        onMenuClosed.Invoke();
     }
 
     /// <summary>

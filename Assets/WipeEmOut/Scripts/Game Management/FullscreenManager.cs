@@ -3,7 +3,7 @@ using UnityEngine.Events;
 
 public class FullscreenManager : MonoBehaviour
 {
-    public UnityEvent<bool> onFullscreenToggled;
+    public UnityEvent<bool> onFullscreenSet;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Awake()
@@ -22,6 +22,6 @@ public class FullscreenManager : MonoBehaviour
         // Set the fullscreen mode, save the setting, and push it to any listeners
         Screen.fullScreen = isFullscreen;
         SavedSettings.SaveInt("Fullscreen", isFullscreen ? 1 : 0);
-        onFullscreenToggled.Invoke(isFullscreen);
+        onFullscreenSet.Invoke(isFullscreen);
     }
 }

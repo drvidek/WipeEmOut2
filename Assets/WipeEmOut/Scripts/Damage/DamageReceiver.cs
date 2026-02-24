@@ -76,5 +76,12 @@ public class DamageReceiver : MonoBehaviour
         }
     }
 
-
+    /// <summary>
+    /// Returns the percentage of health this damage receiver currently has, as a value between 0 and 1.
+    /// </summary>
+    /// <returns></returns>
+    public float GetHealthPercent()
+    {
+        return healthCurrent / healthMax;
+    }
 }
