@@ -6,8 +6,8 @@ using UnityEngine.Events;
 /// </summary>
 public class Pauser : MonoBehaviour
 {
-    [Tooltip("This event is triggered when the pause state changes, and sends the new pause state as a bool parameter.")]
-    public UnityEvent<bool> onPauseStateChanged;
+    public UnityEvent onPauseStart;
+    public UnityEvent onPauseEnd;
 
     //Whether or not the game is currently paused
     private bool isPaused;
@@ -30,14 +30,13 @@ public class Pauser : MonoBehaviour
         if (isPaused)
         {
             Time.timeScale = 0f;
+            onPauseStart.Invoke();
         }
         else
         {
             Time.timeScale = 1f;
+            onPauseEnd.Invoke();
         }
-
-        // Push the new pause state to any listeners
-        onPauseStateChanged.Invoke(isPaused);
     }
 
     /// <summary>
