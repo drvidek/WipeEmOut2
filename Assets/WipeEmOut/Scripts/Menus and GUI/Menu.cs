@@ -32,7 +32,7 @@ public class Menu : MonoBehaviour
     /// <summary>
     /// Opens the menu by setting the GameObject active. This will make the menu visible and interactive in the game.
     /// </summary>
-    public void Open()
+    public virtual void Open()
     {
         gameObject.SetActive(true);
         onMenuOpened.Invoke();
@@ -50,7 +50,7 @@ public class Menu : MonoBehaviour
     /// <summary>
     /// Closes the menu by setting the GameObject inactive. This will hide the menu and make it non-interactive in the game.
     /// </summary>
-    public void Close()
+    public virtual void Close()
     {
         gameObject.SetActive(false);
         onMenuClosed.Invoke();
@@ -66,4 +66,5 @@ public class Menu : MonoBehaviour
             menu.Close();
         }
     }
+
 }
