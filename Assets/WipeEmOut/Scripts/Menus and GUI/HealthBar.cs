@@ -6,6 +6,9 @@ public class HealthBar : MonoBehaviour
     [Tooltip("The DamageReceiver component that this health bar will display the health of.")]
     public DamageReceiver damageReceiver;
 
+    [Tooltip("The gradient of the healthbar as it changes in value.")]
+    public Gradient gradient;
+
     //The Image component on this game object, which will be used to display the health bar's fill amount.
     private Image healthBarImage;
 
@@ -27,5 +30,6 @@ public class HealthBar : MonoBehaviour
     void SetFillAmount()
     {
         healthBarImage.fillAmount = damageReceiver.GetHealthPercent();
+        healthBarImage.color = gradient.Evaluate(healthBarImage.fillAmount);
     }
 }

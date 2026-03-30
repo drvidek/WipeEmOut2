@@ -18,7 +18,7 @@ public class DamageReceiver : MonoBehaviour
     [Tooltip("What to do after this damage receiver runs out of health")]
     public UnityEvent onHealthZero;
 
-    private void Start()
+    private void Awake()
     {
         // Ensure that current health starts at max health
         healthCurrent = healthMax;

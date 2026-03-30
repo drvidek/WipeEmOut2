@@ -9,7 +9,7 @@ public class AudioManager : MonoBehaviour
     [Tooltip("The names of the audio mixer channels that can be controlled by this audio manager. These should match the exposed parameters in the audio mixer.")]
     public string[] channelNames = new string[] { "MasterVolume", "MusicVolume", "SFXVolume" };
 
-    void Start()
+    void Awake()
     {
         foreach (string channelName in channelNames)
         {
