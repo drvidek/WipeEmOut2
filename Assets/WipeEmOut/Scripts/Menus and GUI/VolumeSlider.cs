@@ -11,11 +11,14 @@ public class VolumeSlider : MonoBehaviour
 
     void Start()
     {
+        slider = GetComponentInChildren<Slider>();
         slider.SetValueWithoutNotify(SavedSettings.LoadFloat(channelName));
     }
 
     public void SetVolume(float volume)
     {
-        audioManager.SetVolume(channelName, volume);
+        // By lerping here, we don't need to change our sliders min/max from 0-1 
+        float volumeActual = Mathf.Lerp(-80, 10, volume);
+        audioManager.SetVolume(channelName, volumeActual);
     }
 }
