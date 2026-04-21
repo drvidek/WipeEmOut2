@@ -11,8 +11,13 @@ public class VolumeSlider : MonoBehaviour
 
     void Start()
     {
+        audioManager = FindAnyObjectByType<AudioManager>();
         slider = GetComponentInChildren<Slider>();
-        slider.SetValueWithoutNotify(SavedSettings.LoadFloat(channelName));
+
+        // This allows us to convert the actual volume into a slider value from 0-1
+        float rawVolume = SavedSettings.LoadFloat(channelName);
+        float sliderValue = Mathf.InverseLerp(-80, 10, rawVolume);
+        slider.SetValueWithoutNotify(sliderValue);
     }
 
     public void SetVolume(float volume)
